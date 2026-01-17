@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ram Sundar Travels</title>
+    <style>
+        body {
+            margin:0;
+            font-family: Arial, sans-serif;
+            background-color: cyan;
+            color:white;
+        }
+
+        h1 {
+            text-align:center;
+            font-size:50px;
+            font-style:italic;
+            color:darkblue;
+            margin-top:30px;
+        }
+
+        nav {
+            background-color: rgba(0,0,0,0.6);
+            padding:15px;
+            text-align:center;
+        }
+
+        nav button {
+            padding:10px 20px;
+            margin:10px;
+            background-color: darkblue;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        nav button:hover {
+            background-color: navy;
+        }
+
+        section {
+            padding:30px;
+            text-align:center;
+            display:none;
+        }
+
+        section.active {
+            display:block;
+        }
+
+        input {
+            padding:10px;
+            margin:10px;
+            border-radius:5px;
+            border:none;
+            font-size:16px;
+        }
+
+        .btn {
+            padding:10px 20px;
+            margin-top:10px;
+            background-color: darkblue;
+            color:white;
+            border-radius:5px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .btn:hover {
+            background-color: navy;
+        }
+
+        #popup {
+            display:none;
+            position: fixed;
+            top:40%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            background-color: rgba(0,0,0,0.9);
+            padding:30px;
+            border-radius:10px;
+            text-align:center;
+            color:white;
+        }
+
+        #popup img {
+            width:50px;
+            margin-top:10px;
+        }
+
+        footer {
+            background-color: rgba(0,0,0,0.7);
+            text-align:center;
+            padding:15px;
+            margin-top:20px;
+        }
+
+        /* Homepage car image */
+        #home .car-image {
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            display:block;
+            border-radius:10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Ram Sundar Travels</h1>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('local')">Local</button>
+    <button onclick="showSection('outstation')">Outstation</button>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="active">
+    <img class="car-image" src="https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_960_720.jpg" alt="Car">
+</section>
+
+<!-- Local Section -->
+<section id="local">
+    <h2>Local Trip</h2>
+    <input type="text" id="pickup" placeholder="Pickup Location">
+    <input type="text" id="drop" placeholder="Drop Location"><br>
+    <button class="btn" onclick="showTaxiPopup()">Enter</button>
+</section>
+
+<!-- Outstation Section -->
+<section id="outstation">
+    <h2>Outstation Trip</h2>
+    <input type="date" id="date">
+    <input type="text" id="location" placeholder="Enter Location">
+    <input type="number" id="days" placeholder="Enter Days"><br>
+    <button class="btn" onclick="showCarPopup()">Submit Booking</button>
+</section>
+
+<!-- Popup -->
+<div id="popup">
+    <h3 id="popupText"></h3>
+    <img src="https://cdn-icons-png.flaticon.com/512/742/742751.png" alt="smiley">
+</div>
+
+<footer>
+    <p>© 2026 Ram Sundar Travels. All Rights Reserved.</p>
+</footer>
+
+<script>
+    function showSection(id){
+        let sections = document.querySelectorAll('section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function showTaxiPopup(){
+        let pickup = document.getElementById("pickup").value;
+        let drop = document.getElementById("drop").value;
+        if(pickup=="" || drop==""){
+            alert("Please enter both pickup and drop locations!");
+            return;
+        }
+        let popup = document.getElementById("popup");
+        document.getElementById("popupText").innerText = "Taxi will arrive in 10 mins 😎";
+        popup.style.display="block";
+        setTimeout(()=>{popup.style.display="none";},3000);
+    }
+
+    function showCarPopup(){
+        let date = document.getElementById("date").value;
+        let location = document.getElementById("location").value;
+        let days = document.getElementById("days").value;
+        if(date=="" || location=="" || days==""){
+            alert("Please fill all booking details!");
+            return;
+        }
+        let popup = document.getElementById("popup");
+        document.getElementById("popupText").innerText = "Your car will arrive on " + date + " 😎";
+        popup.style.display="block";
+        setTimeout(()=>{popup.style.display="none";},3000);
+    }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
